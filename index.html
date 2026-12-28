@@ -18,8 +18,8 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Lexend,system-ui,sa
 [hidden]{display:none!important}
 .screen{min-height:100%;display:flex;flex-direction:column}
 .center{align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
-.logo{width:1em;height:1em;fill:var(--brand);flex:none}
-.big{font-size:96px}
+.logo{width:1.3em;height:1.3em;fill:var(--brand);flex:none}
+.big{font-size:104px}
 h1{font-size:48px;font-weight:800;margin:0;line-height:1.1}
 h2{font-size:22px;margin:0 0 12px}
 p{margin:0;color:var(--mute)}
@@ -75,19 +75,55 @@ main form{max-width:none}
 .row{display:flex;justify-content:space-between;width:100%;text-align:left}
 #sec,#sec>div{display:flex;flex-direction:column;gap:12px}
 #otp{position:fixed;inset:0;z-index:4;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:24px}
-#terms,#terms0{align-self:center;background:none;border:0;padding:8px;color:var(--mute);font-weight:400;font-size:14px;text-decoration:underline}
+#terms0{align-self:center;background:none;border:0;padding:8px;color:var(--mute);font-weight:400;font-size:14px;text-decoration:underline}
 #terms0{padding-bottom:2px}
+#home{display:flex;flex-direction:column;gap:12px;width:100%;max-width:480px;margin:0 auto}
+#home h2{margin:0}
+#home h3{margin:0;font-size:16px}
+#stage{position:relative;background:radial-gradient(circle at 50% 40%,#3a2a30,var(--card) 70%);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#me{display:block;width:100%;height:min(52vh,420px);min-height:260px;touch-action:pan-y;cursor:grab}
+#tag{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:800;pointer-events:none}
+#no3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#shirts{display:flex;justify-content:center;gap:12px}
+#shirts button{width:44px;height:44px;padding:0;border:3px solid var(--line);border-radius:50%}
+#shirts button[aria-pressed=true]{border-color:var(--ink)}
 #termsBox{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;background:#111012}
-#termsBox button{margin:8px}
-#termsBox iframe{flex:1;border:0;width:100%}
+#termsBox button{align-self:flex-start;background:none;border:0;padding:8px;margin:16px 0 0 16px;color:var(--ink)}#termsBox button svg{display:block;width:28px;height:28px;fill:currentColor}
+#termsText{flex:1;overflow-y:auto;width:100%;max-width:640px;margin:0 auto;padding:0 24px 24px;line-height:1.7;overflow-wrap:anywhere}
+#termsText h1{font-size:28px;line-height:1.2;border-bottom:6px solid var(--main);padding-bottom:16px}
+#termsText h2{font-size:20px;margin-top:32px}
+#termsText a{color:#ff8a90}
+#termsText dt{font-weight:600;margin-top:12px}
+#termsText dd{margin:0;color:var(--mute)}#termsText p{margin:12px 0;color:var(--ink)}
+#face{align-self:center;width:112px;height:112px;border-radius:50%;border:3px solid var(--line);background:var(--card);overflow:hidden}
+#face svg{display:block;width:100%;height:100%}
+#finding{align-self:center;width:56px;height:56px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--main);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+#finding[hidden],#face[hidden],#forgot[hidden]{display:none}
+#forgot{background:none;border:0;color:var(--mute);text-decoration:underline;font-weight:400}
+#load{position:relative;min-height:100dvh}
+#load svg{overflow:visible}
+#loadTxt{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0;text-align:center}
+.k1,.k2,.k3{animation:.6s cubic-bezier(.2,.8,.2,1) both}
+.k1{animation-name:left}.k2{animation-name:right;animation-delay:.15s}.k3{animation-name:drop;animation-delay:.6s;animation-duration:.8s}
+@keyframes left{from{opacity:0;transform:translateX(-8px)}}
+@keyframes right{from{opacity:0;transform:translateX(8px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.k1,.k2,.k3{animation:none}}
+#faceName{align-self:center;margin:0;font-size:20px}
+#faceName[hidden],#authForm label[hidden]{display:none}
+#face{position:relative;flex:none;width:210px;height:210px;background:radial-gradient(circle at 50% 40%,#4a343c,var(--card) 75%)}
+#face #me{position:absolute;width:235%;height:235%;min-height:0;max-width:none;left:-67.5%;top:-33%}
+#authForm #forgot{align-self:flex-start;width:auto;padding:4px 0;margin-top:-6px}
+#face #me{pointer-events:none}
 </style>
 </head>
 <body>
-<svg hidden><symbol id="b" viewBox="0 0 24 24"><path d="M2 2h20v20H2zM9 9v6h6V9z" fill-rule="evenodd"/></symbol></svg>
+<svg hidden><symbol id="b" viewBox="0 0 24 24"><rect x="1" y="13" width="10" height="10" rx="1.5" fill="#1f8a4c"/><rect x="13" y="13" width="10" height="10" rx="1.5" fill="#2563c9"/><rect x="7" y="1.5" width="10" height="10" rx="1.5" fill="#e5a012" transform="rotate(12 12 6.5)"/></symbol></svg>
 
 <div id="offline" class="screen center" style="position:fixed;inset:0;z-index:5;background:var(--bg)" hidden><h2>You’re offline</h2><p>Connect to the internet to use Bloxy.</p></div>
 
-<section id="load" class="screen center"><svg class="logo big"><use href="#b"/></svg><h1>Bloxy</h1><div class="bar"><i></i></div><p>Version 1.2</p></section>
+<section id="load" class="screen center"><svg class="logo big" viewBox="0 0 24 24"><rect class="k1" x="1" y="13" width="10" height="10" rx="1.5" fill="#1f8a4c"/><rect class="k2" x="13" y="13" width="10" height="10" rx="1.5" fill="#2563c9"/><g class="k3"><rect x="7" y="1.5" width="10" height="10" rx="1.5" fill="#e5a012" transform="rotate(12 12 6.5)"/></g></svg><h1>Bloxy</h1><p id="loadTxt">Loading...</p></section>
 
 <section id="start" class="screen" hidden>
  <div class="hero"><svg class="logo big"><use href="#b"/></svg><h1>Bloxy</h1>
@@ -98,12 +134,15 @@ main form{max-width:none}
  <form id="authForm" novalidate>
   <button type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button>
   <h2 id="authTitle"></h2>
+  <div id="face" hidden><svg viewBox="0 0 100 100" aria-label="Avatar"><path id="torso" d="M22 66h56v34H22z"/><path fill="#f1c27d" d="M28 18h44v44H28z"/><path fill="#2a262b" d="M26 14h48v11H26zM37 34h7v9h-7zM56 34h7v9h-7zM42 50h16v4H42z"/></svg></div>
+  <h3 id="faceName" hidden></h3>
+  <div id="finding" role="status" aria-label="Finding your account" hidden></div>
   <p class="msg" id="authMsg" role="alert"></p>
   <div id="bdayRow">Birthday<button type="button" id="bday"></button></div>
   <label>Username<input id="user" name="username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20"></label>
   <label>Password<span class="pw"><input id="pass" name="password" type="password" maxlength="128" required><button type="button" id="eye" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 4l16 16" style="display:none"/></svg></button></span></label>
+  <button type="button" id="forgot" hidden>Forgot Password?</button>
   <button id="go"></button>
-  <button type="button" id="terms">Terms &amp; Privacy</button>
  </form>
 </section>
 
@@ -115,6 +154,13 @@ main form{max-width:none}
 
 <div id="otp" hidden><form id="otpForm" novalidate><label>Enter the 6-digit code sent to <span id="otpTo"></span><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button>Verify</button><button type="button" class="alt" id="otpNo">Cancel</button><p class="msg" id="otpMsg" role="alert"></p></form></div>
 
+<div id="otp2" class="screen center" style="position:fixed;inset:0;z-index:4;background:var(--bg)" hidden><form id="fgForm" novalidate>
+ <h2>What’s your email?</h2>
+ <label>Email<input id="fgMail" type="email" autocomplete="email"></label>
+ <div id="fgStep" hidden><label>6-digit code<input id="fgCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><label>New password<input id="fgPw" type="password" autocomplete="new-password"></label></div>
+ <button id="fgGo">Send code</button><button type="button" class="alt" id="fgNo">Cancel</button><p class="msg" id="fgMsg" role="alert"></p>
+</form></div>
+
 <section id="app" class="screen" hidden>
  <header><svg class="logo"><use href="#b"/></svg>Bloxy<span id="who"></span></header>
  <div class="body">
@@ -124,6 +170,12 @@ main form{max-width:none}
    <button data-v="security"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5z"/></svg>Security</button>
   </nav>
   <main>
+   <div data-p="home" id="home">
+    <h2 id="hello"></h2>
+    <div id="stage"><canvas id="me" aria-label="Your 3D character. Drag to turn it."></canvas><div id="tag"></div><p id="no3d" hidden>3D could not start on this device.</p></div>
+    <div id="shirts" role="group" aria-label="Shirt color"></div>
+    <h3>Games</h3><div class="panel">No games yet.</div>
+   </div>
    <div data-p="security" id="sec">
     <div id="secTop"><button class="alt row" data-s="secAcc">Account Security<span>&gt;</span></button></div>
     <div id="secAcc"><button class="alt row" data-s="secTop">&lt; Back</button><div class="panel">Username<p id="secName"></p></div><button class="alt row" data-s="secMail">Emails<span>&gt;</span></button><button class="alt row" data-s="secPw">Password<span>&gt;</span></button></div>
@@ -277,6 +329,30 @@ function g7Match(name){
  const parts=[all,...leet.split('_'),...low.split(/[_\d]+/)];
  return BAD.some(w=>all.includes(w)||(!/(.)\1/.test(w)&&once.includes(w)))||parts.some(p=>SHORT.includes(p)||SHORT.includes(p.replace(/(mo|ka|ko)$/,'')));
 }
+let found=false;
+function step(on){
+ found=on;const login=mode!=='new',pw=$('pass').closest('label');
+ pw.hidden=login&&!on;$('user').parentNode.hidden=on;
+ $('face').hidden=$('faceName').hidden=!on;$('faceName').textContent=$('user').value.trim();
+ $('torso').setAttribute('fill',SHIRTS[shirt]);
+ if(on&&(gl||start3d())){$('face').querySelector('svg').style.display='none';$('face').append(cv);turn=.5;requestAnimationFrame(wake)}$('finding').hidden=true;
+ $('forgot').hidden=!(login&&on&&useFirebase);
+ $('go').textContent=login?'Sign In':'Create Account';
+}
+// Real lookup: takes exactly as long as the connection needs
+async function lookup(name){
+ $('finding').hidden=false;$('go').textContent='Finding '+name+'…';
+ let r={};
+ try{
+  if(!useFirebase)r={found:!!await find(name)};
+  else r=await codes('find',{username:name});
+ }catch(e){if(!navigator.onLine||!useFirebase){step(false);throw e}}
+ if($('user').value.trim()!==name||$('auth').hidden)return;
+ if(r.found===false){step(false);throw Error('No account has that username.')}
+ step(true);
+ $('pass').focus();
+}
+$('user').addEventListener('input',()=>{if(mode!=='new'){step(false);$('pass').value=''}});
 function open(mode_){
  mode=mode_;const n=mode==='new';
  birth='';$('bday').textContent='Select your birthday';$('bdayRow').hidden=!n;
@@ -290,7 +366,7 @@ function open(mode_){
  $('pass').autocapitalize='off';$('pass').spellcheck=false;
  $('pass').placeholder=n?'10 or more characters':'';
  peek(false);
- $('terms').hidden=!n;
+ step(false);
  show('auth');
 }
 let shown=false;
@@ -345,28 +421,109 @@ handle('pwForm','pwMsg',async()=>{
  token=(await fire('update',{idToken:token,password:pw,returnSecureToken:true})).idToken;
  $('pwForm').reset();$('pwMsg').textContent='Password changed.';
 });
-// Shows the Terms page on top of the current screen, so nothing typed is lost
+// Shows the Terms text on top of the current screen. It is fetched, not opened,
+// because the Android app sends any visit to terms.html to the phone's browser
 let termsBox;
-function openTerms(){
+function closeTerms(){termsBox?.remove();termsBox=null}
+async function openTerms(){
  if(termsBox)return;
- termsBox=document.createElement('div');termsBox.id='termsBox';
- const x=document.createElement('button'),f=document.createElement('iframe');
- x.type='button';x.textContent='Close';x.onclick=()=>history.back();
- f.title='Terms & Privacy';f.src='terms.html';
- f.onload=()=>f.contentDocument?.querySelector('a[href="./"]')?.remove();
- termsBox.append(x,f);document.body.append(termsBox);
+ const box=termsBox=document.createElement('div'),x=document.createElement('button'),text=document.createElement('div');
+ box.id='termsBox';text.id='termsText';text.textContent='Loading…';
+ x.type='button';x.innerHTML=$('back').innerHTML;x.setAttribute('aria-label','Back');x.onclick=()=>{closeTerms();history.back()};
+ box.append(x,text);document.body.append(box);
  history.pushState({terms:1},'');
+ try{
+  const r=await fetch('terms.html');if(!r.ok)throw Error();
+  const page=new DOMParser().parseFromString(await r.text(),'text/html').querySelector('main');
+  page.querySelector('a[href="./"]')?.remove();
+  text.replaceChildren(...page.childNodes);
+ }catch{text.textContent='Could not load the Terms. Check your internet, then try again.'}
 }
-addEventListener('popstate',()=>{termsBox?.remove();termsBox=null});
-$('terms').onclick=$('terms0').onclick=openTerms;
+addEventListener('popstate',closeTerms);
+$('terms0').onclick=openTerms;
 function view(v){
  if(useFirebase)sec('secTop');else $('sec').style.display='none';
  document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==v);
+ if(v==='home'){$('stage').prepend(cv);wake()}
  document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+}
+// 3D character drawn with WebGL
+const cv=$('me'),SHIRTS={Red:'#b8232f',Blue:'#2563c9',Green:'#1f8a4c',Purple:'#7a3fc0',Gold:'#c98a12'};
+let gl,loc,raf=0,turn=.5,grab=null,shirt='Red';
+try{const c=localStorage.getItem('bloxy.shirt');if(SHIRTS[c])shirt=c}catch{}
+const mul=(a,b)=>a.map((_,i)=>[0,1,2,3].reduce((n,k)=>n+a[k*4+i%4]*b[(i>>2)*4+k],0));
+const move=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1];
+const size=(x,y,z)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const rotX=a=>[1,0,0,0,0,Math.cos(a),Math.sin(a),0,0,-Math.sin(a),Math.cos(a),0,0,0,0,1];
+const rotY=a=>[Math.cos(a),0,-Math.sin(a),0,0,1,0,0,Math.sin(a),0,Math.cos(a),0,0,0,0,1];
+function start3d(){
+ gl=cv.getContext('webgl',{antialias:true});
+ if(!gl)return false;
+ const make=(type,src)=>{const h=gl.createShader(type);gl.shaderSource(h,src);gl.compileShader(h);return h};
+ const g=gl.createProgram();
+ gl.attachShader(g,make(gl.VERTEX_SHADER,'attribute vec3 p,n;uniform mat4 m,w;varying float l;void main(){gl_Position=m*vec4(p,1.);l=.45+.55*max(dot(normalize((w*vec4(n,0.)).xyz),normalize(vec3(.4,.7,.8))),0.);}'));
+ gl.attachShader(g,make(gl.FRAGMENT_SHADER,'precision mediump float;uniform vec3 c;varying float l;void main(){gl_FragColor=vec4(c*l,1.);}'));
+ gl.linkProgram(g);
+ if(!gl.getProgramParameter(g,gl.LINK_STATUS))return false;
+ gl.useProgram(g);
+ const v=[];
+ for(let axis=0;axis<3;axis++)for(const side of[-1,1])for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){
+  const at=[0,0,0],n=[0,0,0];at[axis]=side/2;at[(axis+1)%3]=a*side/2;at[(axis+2)%3]=b/2;n[axis]=side;v.push(...at,...n);
+ }
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
+ ['p','n'].forEach((name,i)=>{const a=gl.getAttribLocation(g,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,i*12)});
+ loc={m:gl.getUniformLocation(g,'m'),w:gl.getUniformLocation(g,'w'),c:gl.getUniformLocation(g,'c')};
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
+ return true;
+}
+function frame(t){
+ raf=0;
+ if(!cv.offsetParent)return;
+ const ratio=Math.min(devicePixelRatio||1,2),W=Math.round(cv.clientWidth*ratio),H=Math.round(cv.clientHeight*ratio);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const f=1/Math.tan(.32),view=mul([f*H/W,0,0,0,0,f,0,0,0,0,-1.002,-1,0,0,-.2002,0],mul(move(0,.15,-10.4),rotX(.18)));
+ const world=rotY(turn),still=cv.parentNode.id==='face',sway=still?0:Math.sin(t/600)*.12,bob=still?0:Math.sin(t/600)*.03;
+ const box=(color,[x,y,z],[w,h,d],swing=0,pivot=0)=>{
+  const model=mul(world,mul(move(x,y+pivot,z),mul(rotX(swing),mul(move(0,-pivot,0),size(w,h,d)))));
+  gl.uniformMatrix4fv(loc.w,false,model);gl.uniformMatrix4fv(loc.m,false,mul(view,model));
+  gl.uniform3fv(loc.c,color.match(/\w\w/g).map(n=>parseInt(n,16)/255));
+  gl.drawArrays(gl.TRIANGLES,0,36);
+ };
+ const skin='#f1c27d',dark='#2a262b',c=SHIRTS[shirt];
+ box('#4a444c',[0,-2.2,0],[3.2,.25,3.2]);
+ for(const side of[-1,1]){
+  box('#35323a',[side*.33,-1.35,0],[.6,1.45,.65]);
+  box(c,[side*1.02,.07+bob,0],[.5,1.35,.6],sway*side,.6);
+  box(skin,[side*1.02,-.75+bob,0],[.5,.3,.6],sway*side,1.42);
+  box(dark,[side*.24,1.38+bob,.56],[.16,.22,.06]);
+ }
+ box(c,[0,0+bob,0],[1.45,1.3,.75]);
+ box('#ffffff',[0,.1+bob,.39],[.5,.5,.04]);
+ box(c,[0,.1+bob,.42],[.2,.2,.04]);
+ box(skin,[0,1.24+bob,0],[1.1,1.1,1.1]);
+ box(dark,[0,1.02+bob,.56],[.42,.08,.06]);
+ box(dark,[0,1.86+bob,0],[1.18,.24,1.18]);
+ raf=requestAnimationFrame(frame);
+}
+function wake(){
+ if(!gl&&!start3d()){cv.hidden=true;$('no3d').hidden=false;return}
+ if(!raf)raf=requestAnimationFrame(frame);
+}
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+cv.addEventListener('webglcontextrestored',()=>{if(start3d())wake()});
+cv.onpointerdown=e=>{grab=e.clientX;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(grab!==null){turn+=(e.clientX-grab)*.012;grab=e.clientX}};
+cv.onpointerup=cv.onpointercancel=()=>grab=null;
+for(const[name,color]of Object.entries(SHIRTS)){
+ const b=document.createElement('button');b.type='button';b.style.background=color;b.setAttribute('aria-label',name+' shirt');b.setAttribute('aria-pressed',name===shirt);
+ b.onclick=()=>{shirt=name;try{localStorage.setItem('bloxy.shirt',name)}catch{}Array.from($('shirts').children).forEach(x=>x.setAttribute('aria-pressed',x===b))};
+ $('shirts').append(b);
 }
 function enter(a,p,prev){
  me=p.name;
- $('who').textContent=p.name;
+ $('who').textContent=$('tag').textContent=p.name;
+ $('hello').textContent='Hello, '+p.name;
  
  
  view('home');show('app');touch();
@@ -396,7 +553,9 @@ handle('authForm','authMsg',async()=>{
   const a={made:Date.now(),seen:Date.now(),...await RV256.seal(pw,{name,birth})};await write(a);enter(a,{name,birth});
   }
  }else{
-  if(!name||!pw)throw Error('Enter your username and password.');
+  if(!name)throw Error('Enter your username.');
+  if(!found){if(!/^\w{3,20}$/.test(name))throw Error('No account has that username.');await lookup(name);return}
+  if(!pw)throw Error('Enter your password.');
   if(useFirebase){
    if(!/^\w{3,20}$/.test(name))throw Error('Username or password is wrong.');
    const p=await fireAccount(name,pw);
@@ -411,7 +570,23 @@ handle('authForm','authMsg',async()=>{
  keep(name,true);$('authForm').reset();
 });
 $('toNew').onclick=()=>open('new');$('toIn').onclick=()=>open('in');
-$('back').onclick=()=>show('start');$('out').onclick=leave;
+$('back').onclick=()=>{if(mode!=='new'&&found){step(false);$('pass').value=''}else show('start')};
+let sent=false;
+function forgot(on){$('fgForm').reset();sent=false;$('fgStep').hidden=true;$('fgMail').readOnly=false;$('fgGo').textContent='Send code';$('fgMsg').textContent='';$('otp2').hidden=!on}
+$('forgot').onclick=()=>forgot(true);$('fgNo').onclick=()=>forgot(false);
+handle('fgForm','fgMsg',async()=>{
+ const username=$('user').value.trim(),email=$('fgMail').value.trim();
+ if(!/^\S+@\S+\.\S+$/.test(email))throw Error('Enter a valid email.');
+ if(!sent){
+  await codes('forgot',{username,email});
+  sent=true;$('fgStep').hidden=false;$('fgMail').readOnly=true;$('fgGo').textContent='Change password';
+  $('fgMsg').textContent='If that email is on this account, a code is on its way.';return;
+ }
+ const password=$('fgPw').value,bad=weak(password,username);
+ if(bad)throw Error(bad);
+ await codes('reset',{username,email,code:$('fgCode').value.trim(),password});
+ forgot(false);$('authMsg').textContent='Password changed. Sign in with the new one.';
+});$('out').onclick=leave;
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
 function saved(){try{return JSON.parse(localStorage.getItem('bloxy.saved'))||[]}catch{return[]}}
 function draw(){
@@ -419,7 +594,7 @@ function draw(){
  $('saved').replaceChildren(...list.map(name=>{
   const row=document.createElement('div'),go=document.createElement('button'),x=document.createElement('button');
   go.className=x.className='alt';go.textContent=name;x.textContent='Remove';
-  go.onclick=()=>{open('in');$('user').value=name;$('pass').focus()};
+  go.onclick=()=>{open('in');$('user').value=name;$('authForm').requestSubmit()};
   x.onclick=()=>keep(name,false);
   row.append(go,x);return row;
  }));
