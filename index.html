@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloxy</title>
+<meta name="claude:search" content="Bloxy 1.2 is a blocky game-platform layout with a loading screen, account creation, sign in and account security settings. It works only online, and each account is stored privately in the page database with a hashed password.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111012;--card:#1c1a1d;--ink:#f5f2f3;--mute:#b4adb0;--line:#3b363a;--main:#b8232f;--on:#fff;--brand:#d8343f;--bad:#ffa29a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{touch-action:pan-x pan-y}
+body{-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+.mask{-webkit-text-security:disc}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Lexend,system-ui,sans-serif}
+[hidden]{display:none!important}
+.screen{min-height:100%;display:flex;flex-direction:column}
+.center{align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
+.logo{width:1em;height:1em;fill:var(--brand);flex:none}
+.big{font-size:96px}
+h1{font-size:48px;font-weight:800;margin:0;line-height:1.1}
+h2{font-size:22px;margin:0 0 12px}
+p{margin:0;color:var(--mute)}
+.bar{width:200px;height:8px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--main);animation:load 2.3s linear forwards}
+@keyframes load{from{width:0}to{width:100%}}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:24px 24px 0}
+.hero>.logo{margin-top:auto}
+.stack{width:100%;max-width:320px;display:flex;flex-direction:column;gap:12px;margin:auto auto 0}
+button{font:600 16px Lexend,system-ui,sans-serif;padding:14px 18px;border:2px solid var(--main);border-radius:8px;background:var(--main);color:var(--on);cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+form,.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+form{display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px;text-align:left}
+label{font-size:14px;display:flex;flex-direction:column;gap:4px}
+input{font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.msg{color:var(--bad);font-size:14px;min-height:1.5em}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line);font-weight:800;font-size:20px}
+header span{margin-left:auto;font-size:14px;font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.body{flex:1;display:flex}
+nav{width:200px;padding:12px;display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;gap:10px;align-items:center;background:none;border:0;color:var(--ink)}
+nav button[aria-current]{background:var(--main);color:var(--on)}
+nav svg{width:20px;height:20px;fill:currentColor}
+main{flex:1;padding:16px;display:flex;flex-direction:column;gap:16px;max-width:720px;min-width:0}
+main form{max-width:none}
+#auth{align-items:stretch;justify-content:flex-start;padding:0;gap:0}
+#auth form{flex:1;max-width:none;border:0;border-radius:0;background:var(--bg);padding:24px}
+#go{margin-top:auto}
+#auth form{padding-top:16px}
+#authTitle{margin:-56px 0 0 48px;line-height:44px}
+#authMsg:empty{display:none}
+#saved{display:flex;flex-direction:column;gap:8px}
+#saved div{display:flex;gap:8px}
+#saved button:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#authMsg{margin-top:-6px;font-size:13px;min-height:0}
+#back{align-self:flex-start;background:none;border:0;padding:8px;margin:-8px 0 0 -8px;color:var(--ink)}
+#back svg{display:block;width:28px;height:28px;fill:currentColor}
+#bdayRow{display:flex;flex-direction:column;gap:4px;font-size:14px}
+#bday{background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-weight:400;text-align:left;padding:12px}
+#sheet{position:fixed;inset:0;z-index:4;background:rgba(0,0,0,.6);display:flex;align-items:flex-end}
+.box{width:100%;background:var(--card);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
+.wheels{display:flex;background:linear-gradient(var(--line),var(--line)) center/100% 44px no-repeat;border-radius:8px}
+.wheels div{flex:1;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;padding:88px 0;scrollbar-width:none}
+#wm{flex:1.6}
+.wheels button{display:block;width:100%;height:44px;padding:0;border:0;background:none;color:var(--ink);font-weight:400;scroll-snap-align:center}
+@media(max-width:640px){.body{flex-direction:column}nav{width:auto;flex-direction:row;background:var(--card);border-top:1px solid var(--line);padding:8px;order:1;position:sticky;bottom:0}nav button{flex:1;flex-direction:column;gap:2px;font-size:13px;padding:8px}}
+.pw{position:relative;display:block}
+.pw input{padding-right:52px}
+#eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);background:none;border:0;padding:12px;color:var(--mute)}
+#eye svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+.row{display:flex;justify-content:space-between;width:100%;text-align:left}
+#sec,#sec>div{display:flex;flex-direction:column;gap:12px}
+#otp{position:fixed;inset:0;z-index:4;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:24px}
+#terms,#terms0{align-self:center;background:none;border:0;padding:8px;color:var(--mute);font-weight:400;font-size:14px;text-decoration:underline}
+#terms0{padding-bottom:2px}
+</style>
+</head>
+<body>
+<svg hidden><symbol id="b" viewBox="0 0 24 24"><path d="M2 2h20v20H2zM9 9v6h6V9z" fill-rule="evenodd"/></symbol></svg>
+
+<div id="offline" class="screen center" style="position:fixed;inset:0;z-index:5;background:var(--bg)" hidden><h2>You’re offline</h2><p>Connect to the internet to use Bloxy.</p></div>
+
+<section id="load" class="screen center"><svg class="logo big"><use href="#b"/></svg><h1>Bloxy</h1><div class="bar"><i></i></div><p>Version 1.2</p></section>
+
+<section id="start" class="screen" hidden>
+ <div class="hero"><svg class="logo big"><use href="#b"/></svg><h1>Bloxy</h1>
+  <div class="stack"><p id="savedTitle">Saved accounts</p><div id="saved"></div><button id="toNew">Create Account</button><button id="toIn" class="alt">Sign In</button><button type="button" id="terms0">Terms &amp; Privacy</button></div></div>
+</section>
+
+<section id="auth" class="screen center" hidden>
+ <form id="authForm" novalidate>
+  <button type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button>
+  <h2 id="authTitle"></h2>
+  <p class="msg" id="authMsg" role="alert"></p>
+  <div id="bdayRow">Birthday<button type="button" id="bday"></button></div>
+  <label>Username<input id="user" name="username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20"></label>
+  <label>Password<span class="pw"><input id="pass" name="password" type="password" maxlength="128" required><button type="button" id="eye" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 4l16 16" style="display:none"/></svg></button></span></label>
+  <button id="go"></button>
+  <button type="button" id="terms">Terms &amp; Privacy</button>
+ </form>
+</section>
+
+<div id="sheet" hidden><div class="box">
+ <h2>Birthday</h2>
+ <div class="wheels"><div id="wm" aria-label="Month"></div><div id="wd" aria-label="Day"></div><div id="wy" aria-label="Year"></div></div>
+ <p class="msg" id="bMsg" role="alert"></p><button type="button" id="done">Done</button>
+</div></div>
+
+<div id="otp" hidden><form id="otpForm" novalidate><label>Enter the 6-digit code sent to <span id="otpTo"></span><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button>Verify</button><button type="button" class="alt" id="otpNo">Cancel</button><p class="msg" id="otpMsg" role="alert"></p></form></div>
+
+<section id="app" class="screen" hidden>
+ <header><svg class="logo"><use href="#b"/></svg>Bloxy<span id="who"></span></header>
+ <div class="body">
+  <nav>
+   <button data-v="home"><svg viewBox="0 0 24 24"><path d="M12 3l10 9h-3v9h-5v-6h-4v6H5v-9H2z"/></svg>Home</button>
+   
+   <button data-v="security"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5z"/></svg>Security</button>
+  </nav>
+  <main>
+   <div data-p="security" id="sec">
+    <div id="secTop"><button class="alt row" data-s="secAcc">Account Security<span>&gt;</span></button></div>
+    <div id="secAcc"><button class="alt row" data-s="secTop">&lt; Back</button><div class="panel">Username<p id="secName"></p></div><button class="alt row" data-s="secMail">Emails<span>&gt;</span></button><button class="alt row" data-s="secPw">Password<span>&gt;</span></button></div>
+    <div id="secMail"><button class="alt row" data-s="secAcc">&lt; Back</button><form id="mailForm" novalidate><p id="mailNow"></p><label>Enter your email<input id="mail" type="email" autocomplete="email"></label><button>Send code</button><p class="msg" id="mailMsg" role="alert"></p></form></div>
+    <div id="secPw"><button class="alt row" data-s="secAcc">&lt; Back</button><form id="pwForm" novalidate><label>Current password<input id="pwOld" type="password" autocomplete="current-password"></label><label>New password<input id="pwNew" type="password" autocomplete="new-password"></label><label>Repeat new password<input id="pwRep" type="password" autocomplete="new-password"></label><button>Change password</button><p class="msg" id="pwMsg" role="alert"></p></form></div>
+   </div>
+   <button class="alt" data-p="security" id="out">Sign out</button>
+  </main>
+ </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/hash-wasm@4.11.0/dist/argon2.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let mode='new',me=null,idle,cur='account';
+async function find(name){
+ if(/^\w{3,20}$/.test(name)){cur='u_'+name.toLowerCase();if(await read())return true}
+ cur='account';return!!await read();
+}
+const show=id=>['load','start','auth','app'].forEach(s=>$(s).hidden=s!==id);
+let db,uid;
+// Outside claude.ai, accounts use Firebase. Paste your project's Web API Key here.
+const FIREBASE_KEY='AIzaSyAu8bIiN2mlKGLhrX0w0miXcI9Q-KL9fO8';
+const useFirebase=!window.claude?.use;
+const FB_ERRORS={EMAIL_EXISTS:'Use a different username. That one is taken.',INVALID_LOGIN_CREDENTIALS:'Username or password is wrong.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many tries. Wait a while.',OPERATION_NOT_ALLOWED:'Turn on Email/Password sign-in in Firebase.'};
+async function fire(action,body){
+ if(!navigator.onLine)throw Error('You’re offline.');
+ if(FIREBASE_KEY.startsWith('PASTE'))throw Error('Add your Firebase key to the file first.');
+ const r=await limit(fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+action+'?key='+FIREBASE_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{throw Error('Could not reach the server. Open this file in Chrome and check your internet.')}));
+ const d=await r.json();
+ if(!r.ok){const code=String(d.error?.message).split(' ')[0];throw Error(FB_ERRORS[code]||'Server error: '+code)}
+ return d;
+}
+async function fireAccount(name,pw){
+ const isNew=mode==='new';
+ const d=await fire(isNew?'signUp':'signInWithPassword',{email:name.toLowerCase()+'@bloxy.example',password:pw,returnSecureToken:true});
+ if(isNew)await fire('update',{idToken:d.idToken,displayName:name});
+ token=d.idToken;
+ return{name:isNew?name:d.displayName||name};
+}
+const ready=(async()=>{
+ db=await window.claude?.use('db');const user=await window.claude?.use('user');
+ uid=user&&await user.id();return !!(db&&uid);
+})().catch(()=>false);
+const limit=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('The server did not answer. Try again.')),10000))]);
+async function ref(){
+ if(!navigator.onLine)throw Error('You’re offline.');
+ if(!await limit(ready))throw Error('Sign in to claude.ai to use online accounts.');
+ return db.doc('data/users/'+uid+'/'+cur);
+}
+async function read(){
+ const s=await limit((await ref()).get());
+ if(s.exists)return{...s.data()};
+ if(s.metadata?.fromCache)throw Error('Could not reach the server. Try again.');
+ return null;
+}
+const write=async a=>limit((await ref()).set(a));
+const enc=new TextEncoder();
+const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=t=>new Uint8Array(t.match(/../g).map(x=>parseInt(x,16)));
+const random=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
+const sha256=async t=>hex(await crypto.subtle.digest('SHA-256',enc.encode(t)));
+async function pbkdf2(pw,salt){
+ const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+ return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:600000},k,256));
+}
+const argon2id=(pw,salt)=>hashwasm.argon2id({password:pw,salt:unhex(salt),parallelism:1,iterations:2,memorySize:19456,hashLength:32,outputType:'hex'});
+async function keys(pw,salt,kdf){
+ const master=await(kdf==='argon2id'?argon2id:pbkdf2)(pw,salt);
+ const key=await crypto.subtle.importKey('raw',unhex(await sha256('key:'+master)),'AES-GCM',false,['encrypt','decrypt']);
+ return{check:await sha256('check:'+master),key};
+}
+// G7 Protocol: cancels blocked words
+const G7Protocol={cancels:name=>g7Match(name)};
+// G7 ACS: receives every word first, then passes it to G7 Protocol
+const G7ACS={receive:name=>G7Protocol.cancels(String(name).normalize('NFKC'))};
+// RV-256: master handler for all protection
+const RV256={
+ allows:name=>!G7ACS.receive(name),
+ async seal(pw,profile){
+  const salt=random(16),iv=random(12);let kdf='argon2id',k;
+  try{k=await keys(pw,salt,kdf)}catch{kdf='pbkdf2';k=await keys(pw,salt,kdf)}
+  const data=hex(await crypto.subtle.encrypt({name:'AES-GCM',iv:unhex(iv)},k.key,enc.encode(JSON.stringify(profile))));
+  return{v:2,kdf,salt,iv,data,check:k.check};
+ },
+ async unseal(a,pw){
+  if(!a.v)return await pbkdf2(pw,a.salt)===a.hash?{name:a.name,birth:a.birth||''}:null;
+  const k=await keys(pw,a.salt,a.kdf);
+  if(k.check!==a.check)return null;
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unhex(a.iv)},k.key,unhex(a.data))));
+ }
+};
+
+const LOCK=[1,5,15,60,360].map(m=>m*60000);
+const COMMON=['password','qwerty','123456','iloveyou','admin','welcome','letmein','bloxy','roblox','abc123','mahalkita'];
+function weak(pw,name){
+ const l=pw.toLowerCase();
+ if(pw.length<10)return'The password needs 10 or more characters.';
+ if(new Set(l).size<5||/^\d+$/.test(l)||COMMON.some(w=>l.includes(w))||l.includes(name.toLowerCase())||'abcdefghijklmnopqrstuvwxyz'.includes(l))return'That password is too easy to guess. Try a few unrelated words.';
+}
+let busy=false;
+async function check(name,pw){
+ if(busy)throw Error('Please wait.');
+ busy=true;
+ try{return await verify(name,pw)}finally{busy=false}
+}
+async function verify(name,pw){
+ const a=await read();
+ if(!a)throw Error('No account yet. Create one first.');
+ if(a.until>Date.now())throw Error('Too many tries. Wait '+Math.ceil((a.until-Date.now())/60000)+' minutes.');
+ a.fails=(a.fails||0)+1;
+ if(a.fails>=5)a.until=Date.now()+LOCK[Math.min(a.fails-5,LOCK.length-1)];
+ await write(a);
+ const p=await RV256.unseal(a,pw);
+ const ok=p&&(!name||p.name.toLowerCase()===name.toLowerCase());
+ if(ok){a.fails=0;a.until=0}
+ const next=ok&&!a.v?{...await RV256.seal(pw,p),made:a.made,seen:a.seen,fails:0}:a;
+ await write(next);
+ if(!ok)throw Error('Username or password is wrong.');
+ return[next,p];
+}
+let birth='';
+const NOW=new Date().getFullYear(),wheels=[$('wm'),$('wd'),$('wy')];
+const fill=(w,list)=>list.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>w.scrollTo({top:i*44,behavior:'smooth'});w.append(b)});
+fill($('wm'),'January February March April May June July August September October November December'.split(' '));
+fill($('wd'),Array.from({length:31},(_,i)=>i+1));
+fill($('wy'),Array.from({length:101},(_,i)=>NOW-100+i));
+const pick=()=>wheels.map(w=>Math.round(w.scrollTop/44));
+const max=()=>{const[m,,y]=pick();return new Date(NOW-100+y,m+1,0).getDate()};
+const trim=()=>{const n=max();Array.from($('wd').children).forEach((c,i)=>c.hidden=i>=n)};
+$('wm').onscroll=$('wy').onscroll=trim;
+$('bday').onclick=()=>{
+ $('sheet').hidden=false;$('bMsg').textContent='';
+ const p=birth?birth.split('-').map(Number):[2010,1,1];
+ [p[1]-1,p[2]-1,p[0]-NOW+100].forEach((i,k)=>wheels[k].scrollTop=i*44);
+};
+$('done').onclick=()=>{
+ const[m,d,y]=pick(),date=new Date(NOW-100+y,m,Math.min(d+1,max()));
+ if(date>new Date()){$('bMsg').textContent='Choose a date that is not in the future.';return}
+ birth=[date.getFullYear(),m+1,date.getDate()].join('-');
+ $('bday').textContent=date.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+ $('sheet').hidden=true;
+};
+$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').hidden=true};
+$('authForm').oninput=$('bday').onpointerdown=()=>$('authMsg').textContent='';
+const BAD='fuck fuk shit bitch porn horny nigger nigga faggot penis vagina pussy whore slut dildo boob blowjob hentai nude sexy cunt asshole bastard retard rapist hitler nazi milf orgasm masturb kantot kantut jakol jabol salsal pekpek kepyas bilat burat libog tamod chupa tsupa tangina kingina putang pokpok hindot hindut tarantado betlog utong giatay pakyu pakshet punyeta iyotan bollock wanker jerkoff handjob footjob rimjob cumshot cumslut creampie deepthroat gangbang threesome bukkake boner erection ejaculat fellatio cunnilingus sodomy molest pedophil clitoris scrotum testicle genital nipple vibrator buttplug stripper hooker prostitut xvideos xnxx onlyfans camgirl sexting sexslave sexgod sexboy sexgirl sexmachine suckmy lickmy fingering squirting horni hoeny topless bdsm fetish kinky skank douche jackass dumbass dickhead cocksuck arsehole schlong jizz killyourself suicide tranny negro terrorist holocaust genocide murderer jakul tamud gunggong inutil punyemas hinayupak walanghiya tarantada siraulo fakyu lintik demonyo supot burikat malandi haliparot iyota kayatan atayka buanga bugoka pisot pistika bigaon kipay tinggil puday bulbol tumbong engot hudas pistingyawa tamuran bayagan'.split(' ');
+const SHORT='sex ass cum tit tits anal dick cock rape fag xxx wtf stfu kys puta tite titi puki pepe suso dede iyot bayag tanga bobo gago ulol kupal leche yawa atay oten utin boto buto lubot bayot amaw buang boang pisti piste kayat kigol inamo libug semen orgy anus butt hoe thot bj hj fck wank twat damn crap piss suck sux incest pedo homo dyke spic kike coon chink kkk heil isis naked pron sexi secks sexx titty titties cumming balls gtfo ffs mofo tae utot pwet puwet jebs kiki keps landi bogo unggoy hayop otin birat pota potah pucha amputa tngina gagi ungas'.split(' ');
+function g7Match(name){
+ const low=name.toLowerCase(),leet=low.replace(/[01345789]/g,d=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t',8:'b',9:'g'})[d]);
+ const all=leet.replace(/_/g,''),once=all.replace(/(.)\1+/g,'$1');
+ const parts=[all,...leet.split('_'),...low.split(/[_\d]+/)];
+ return BAD.some(w=>all.includes(w)||(!/(.)\1/.test(w)&&once.includes(w)))||parts.some(p=>SHORT.includes(p)||SHORT.includes(p.replace(/(mo|ka|ko)$/,'')));
+}
+function open(mode_){
+ mode=mode_;const n=mode==='new';
+ birth='';$('bday').textContent='Select your birthday';$('bdayRow').hidden=!n;
+ $('authForm').reset();$('authMsg').textContent='';
+ $('authTitle').textContent=$('go').textContent=n?'Create Account':'Sign In';
+ $('pass').minLength=n?10:0;
+ const mask=!useFirebase&&n&&CSS.supports('-webkit-text-security','disc');
+ $('pass').type=mask?'text':'password';$('pass').classList.toggle('mask',mask);
+ $('pass').autocomplete=mask?'off':n?'new-password':'current-password';
+ if(useFirebase)$('user').autocomplete='username';
+ $('pass').autocapitalize='off';$('pass').spellcheck=false;
+ $('pass').placeholder=n?'10 or more characters':'';
+ peek(false);
+ $('terms').hidden=!n;
+ show('auth');
+}
+let shown=false;
+function peek(on){
+ shown=on;const p=$('pass');
+ if(mode==='new'&&!useFirebase&&CSS.supports('-webkit-text-security','disc'))p.classList.toggle('mask',!on);
+ else p.type=on?'text':'password';
+ $('slash').style.display=on?'':'none';
+ $('eye').setAttribute('aria-label',on?'Hide password':'Show password');
+}
+// Stop the button taking focus, so the keyboard stays open
+$('eye').onmousedown=e=>e.preventDefault();
+$('eye').onclick=()=>{
+ const p=$('pass'),typing=document.activeElement===p,at=p.selectionStart,to=p.selectionEnd;
+ peek(!shown);
+ if(typing){p.focus();p.setSelectionRange(at,to)}
+};
+// Paste your Apps Script web app link here
+const CODE_URL='https://script.google.com/macros/s/AKfycbybRfXm1b2km_3pN9cWXZUA-GhxEZPqZatXNKf1ZPEYd0txX7p3rT8B2YVZVIbIFs25/exec';
+let token;
+async function codes(a,more){
+ if(!CODE_URL)throw Error('Set up the code sender first.');
+ const r=await limit(fetch(CODE_URL,{method:'POST',body:JSON.stringify({a,idToken:token,...more})}));
+ const d=await r.json();if(d.error)throw Error(d.error);return d;
+}
+let done_,fail_;
+async function askCode(email){
+ const d=await codes('send',{email});
+ $('otpTo').textContent=d.email;$('code').value='';$('otpMsg').textContent='';$('otp').hidden=false;
+ return new Promise((ok,no)=>{done_=ok;fail_=no});
+}
+handle('otpForm','otpMsg',async()=>{await codes('verify',{code:$('code').value.trim()});$('otp').hidden=true;done_()});
+$('otpNo').onclick=()=>{$('otp').hidden=true;fail_(Error('Cancelled.'))};
+function sec(id){
+ ['secTop','secAcc','secMail','secPw'].forEach(x=>$(x).hidden=x!==id);
+ $('secName').textContent=me||'';$('mailForm').reset();$('pwForm').reset();$('mailMsg').textContent=$('pwMsg').textContent='';
+ if(id==='secMail')showMail();
+}
+async function showMail(){
+ try{const{email}=await codes('status');$('mailNow').textContent=email?'Protected by '+email:'No email yet.';$('mail').parentNode.hidden=!!email;$('mailForm').querySelector('button').hidden=!!email}
+ catch(e){$('mailMsg').textContent=e.message}
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>sec(b.dataset.s));
+handle('mailForm','mailMsg',async()=>{await askCode($('mail').value.trim());await showMail()});
+handle('pwForm','pwMsg',async()=>{
+ const old=$('pwOld').value,pw=$('pwNew').value,bad=weak(pw,me);
+ if(bad)throw Error(bad);
+ if(pw!==$('pwRep').value)throw Error('The new passwords do not match.');
+ const login=await fire('signInWithPassword',{email:me.toLowerCase()+'@bloxy.example',password:old,returnSecureToken:true});
+ token=login.idToken;
+ if(CODE_URL&&(await codes('status')).email)await askCode();
+ token=(await fire('update',{idToken:token,password:pw,returnSecureToken:true})).idToken;
+ $('pwForm').reset();$('pwMsg').textContent='Password changed.';
+});
+// Opens the Terms page in a new browser tab
+$('terms').onclick=$('terms0').onclick=()=>window.open('terms.html','_blank','noopener');
+function view(v){
+ if(useFirebase)sec('secTop');else $('sec').style.display='none';
+ document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==v);
+ document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+}
+function enter(a,p,prev){
+ me=p.name;
+ $('who').textContent=p.name;
+ 
+ 
+ view('home');show('app');touch();
+}
+function leave(){me=null;$('otp').hidden=true;clearTimeout(idle);show('start')}
+function touch(){if(!me)return;clearTimeout(idle);idle=setTimeout(leave,600000)}
+['pointerdown','keydown'].forEach(e=>addEventListener(e,touch));
+function handle(form,msg,fn){
+ $(form).addEventListener('submit',async e=>{
+  e.preventDefault();const b=$(form).querySelector('button:not([type=button])');b.disabled=true;$(msg).textContent='';
+  try{await fn()}catch(err){$(msg).textContent=err.name==='Error'?err.message:'Could not reach the server. Try again.';
+   if(form==='authForm'){const t=$(msg).textContent;(t.includes('birthday')?$('bdayRow'):t.startsWith('Use ')?$('user').parentNode:$('pass').closest('label')).after($(msg))}
+  }
+  b.disabled=false;
+ });
+}
+handle('authForm','authMsg',async()=>{
+ const name=$('user').value.trim(),pw=$('pass').value;
+ if(mode==='new'){
+  if(!birth)throw Error('Select your birthday.');
+  if(!/^\w{3,20}$/.test(name))throw Error('Use 3 to 20 letters, numbers or underscores.');
+  if(!RV256.allows(name))throw Error('Use a different username. That one is not allowed.');
+  if(weak(pw,name))throw Error(weak(pw,name));
+  if(useFirebase){enter(null,await fireAccount(name,pw))}else{
+  cur='u_'+name.toLowerCase();
+  if(await read())throw Error('Use a different username. That one is taken.');
+  const a={made:Date.now(),seen:Date.now(),...await RV256.seal(pw,{name,birth})};await write(a);enter(a,{name,birth});
+  }
+ }else{
+  if(!name||!pw)throw Error('Enter your username and password.');
+  if(useFirebase){
+   if(!/^\w{3,20}$/.test(name))throw Error('Username or password is wrong.');
+   const p=await fireAccount(name,pw);
+   if(CODE_URL&&(await codes('status')).email)await askCode();
+   enter(null,p);
+  }else{
+  if(!await find(name)){open('new');$('user').value=name;throw Error('No account has that username. Create one here.')}
+  const[a,p]=await check(name,pw),prev=a.seen;a.seen=Date.now();await write(a);enter(a,p,prev);
+  }
+ }
+ if(useFirebase&&window.PasswordCredential)navigator.credentials.store(new PasswordCredential({id:name,password:pw})).catch(()=>{});
+ keep(name,true);$('authForm').reset();
+});
+$('toNew').onclick=()=>open('new');$('toIn').onclick=()=>open('in');
+$('back').onclick=()=>show('start');$('out').onclick=leave;
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+function saved(){try{return JSON.parse(localStorage.getItem('bloxy.saved'))||[]}catch{return[]}}
+function draw(){
+ const list=saved();$('savedTitle').hidden=!list.length;
+ $('saved').replaceChildren(...list.map(name=>{
+  const row=document.createElement('div'),go=document.createElement('button'),x=document.createElement('button');
+  go.className=x.className='alt';go.textContent=name;x.textContent='Remove';
+  go.onclick=()=>{open('in');$('user').value=name;$('pass').focus()};
+  x.onclick=()=>keep(name,false);
+  row.append(go,x);return row;
+ }));
+}
+function keep(name,on){
+ const list=saved().filter(n=>n.toLowerCase()!==name.toLowerCase());if(on)list.unshift(name);
+ try{localStorage.setItem('bloxy.saved',JSON.stringify(list.slice(0,3)))}catch{}
+ draw();
+}
+draw();
+const net=()=>$('offline').hidden=navigator.onLine;
+addEventListener('online',net);addEventListener('offline',net);net();
+addEventListener('gesturestart',e=>e.preventDefault());
+addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+setTimeout(()=>show('start'),2300);
+</script>
+</body>
+</html>
