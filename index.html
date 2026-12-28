@@ -77,6 +77,9 @@ main form{max-width:none}
 #otp{position:fixed;inset:0;z-index:4;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:24px}
 #terms,#terms0{align-self:center;background:none;border:0;padding:8px;color:var(--mute);font-weight:400;font-size:14px;text-decoration:underline}
 #terms0{padding-bottom:2px}
+#termsBox{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;background:#111012}
+#termsBox button{margin:8px}
+#termsBox iframe{flex:1;border:0;width:100%}
 </style>
 </head>
 <body>
@@ -342,8 +345,20 @@ handle('pwForm','pwMsg',async()=>{
  token=(await fire('update',{idToken:token,password:pw,returnSecureToken:true})).idToken;
  $('pwForm').reset();$('pwMsg').textContent='Password changed.';
 });
-// Opens the Terms page in a new browser tab
-$('terms').onclick=$('terms0').onclick=()=>window.open('terms.html','_blank','noopener');
+// Shows the Terms page on top of the current screen, so nothing typed is lost
+let termsBox;
+function openTerms(){
+ if(termsBox)return;
+ termsBox=document.createElement('div');termsBox.id='termsBox';
+ const x=document.createElement('button'),f=document.createElement('iframe');
+ x.type='button';x.textContent='Close';x.onclick=()=>history.back();
+ f.title='Terms & Privacy';f.src='terms.html';
+ f.onload=()=>f.contentDocument?.querySelector('a[href="./"]')?.remove();
+ termsBox.append(x,f);document.body.append(termsBox);
+ history.pushState({terms:1},'');
+}
+addEventListener('popstate',()=>{termsBox?.remove();termsBox=null});
+$('terms').onclick=$('terms0').onclick=openTerms;
 function view(v){
  if(useFirebase)sec('secTop');else $('sec').style.display='none';
  document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==v);
