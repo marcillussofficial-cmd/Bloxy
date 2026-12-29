@@ -346,9 +346,9 @@ async function lookup(name){
  try{
   if(!useFirebase)r={found:!!await find(name)};
   else r=await codes('find',{username:name});
- }catch(e){if(!navigator.onLine||!useFirebase){step(false);throw e}}
+ }catch(e){if($('user').value.trim()===name&&!$('auth').hidden){step(false);throw e}return}
  if($('user').value.trim()!==name||$('auth').hidden)return;
- if(r.found===false){step(false);throw Error('No account has that username.')}
+ if(r.found!==true){step(false);throw Error(r.found===false?'No account has that username.':'Could not check that username. Try again.')}
  step(true);
  $('pass').focus();
 }
