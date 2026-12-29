@@ -104,7 +104,6 @@ main form{max-width:none}
 @keyframes sy{0%,8%{transform:translate(0,0)}33%,41%{transform:translate(-6px,11.5px)}66%,74%{transform:translate(6px,11.5px)}100%{transform:translate(0,0)}}
 @keyframes sg{0%,8%{transform:translate(0,0)}33%,41%{transform:translate(12px,0)}66%,74%{transform:translate(6px,-11.5px)}100%{transform:translate(0,0)}}
 @keyframes sb{0%,8%{transform:translate(0,0)}33%,41%{transform:translate(-6px,-11.5px)}66%,74%{transform:translate(-12px,0)}100%{transform:translate(0,0)}}
-@media(prefers-reduced-motion:reduce){#finding g{animation:none}}
 #finding[hidden],#face[hidden],#forgot[hidden]{display:none}
 #forgot{background:none;border:0;color:var(--mute);text-decoration:underline;font-weight:400}
 #load{position:relative;min-height:100dvh}
@@ -354,7 +353,7 @@ async function lookup(name){
   else r=await codes('find',{username:name});
  }catch(e){if($('user').value.trim()===name&&!$('auth').hidden){step(false);throw e}return}
  if($('user').value.trim()!==name||$('auth').hidden)return;
- if(r.found!==true){step(false);throw Error(r.found===false?'No account has that username.':'Could not check that username. Try again.')}
+ if(r.found!==true){step(false);throw Error(r.found===false?'Account NOT Found, Please Try Again':'Could not check that username. Try again.')}
  step(true);
  $('pass').focus();
 }
@@ -560,7 +559,7 @@ handle('authForm','authMsg',async()=>{
   }
  }else{
   if(!name)throw Error('Enter your username.');
-  if(!found){if(!/^\w{3,20}$/.test(name))throw Error('No account has that username.');await lookup(name);return}
+  if(!found){if(!/^\w{3,20}$/.test(name))throw Error('Account NOT Found, Please Try Again');await lookup(name);return}
   if(!pw)throw Error('Enter your password.');
   if(useFirebase){
    if(!/^\w{3,20}$/.test(name))throw Error('Username or password is wrong.');
@@ -568,7 +567,7 @@ handle('authForm','authMsg',async()=>{
    if(CODE_URL&&(await codes('status')).email)await askCode();
    enter(null,p);
   }else{
-  if(!await find(name)){open('new');$('user').value=name;throw Error('No account has that username. Create one here.')}
+  if(!await find(name)){throw Error('Account NOT Found, Please Try Again')}
   const[a,p]=await check(name,pw),prev=a.seen;a.seen=Date.now();await write(a);enter(a,p,prev);
   }
  }
