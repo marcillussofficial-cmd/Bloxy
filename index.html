@@ -97,8 +97,14 @@ main form{max-width:none}
 #termsText dd{margin:0;color:var(--mute)}#termsText p{margin:12px 0;color:var(--ink)}
 #face{align-self:center;width:112px;height:112px;border-radius:50%;border:3px solid var(--line);background:var(--card);overflow:hidden}
 #face svg{display:block;width:100%;height:100%}
-#finding{align-self:center;width:56px;height:56px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--main);animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(1turn)}}
+#finding{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg)}
+#finding svg{font-size:88px;overflow:visible}
+#finding g{animation:2.1s ease-in-out infinite}
+.sy{animation-name:sy}.sg{animation-name:sg}.sb{animation-name:sb}
+@keyframes sy{0%,8%{transform:translate(0,0)}33%,41%{transform:translate(-6px,11.5px)}66%,74%{transform:translate(6px,11.5px)}100%{transform:translate(0,0)}}
+@keyframes sg{0%,8%{transform:translate(0,0)}33%,41%{transform:translate(12px,0)}66%,74%{transform:translate(6px,-11.5px)}100%{transform:translate(0,0)}}
+@keyframes sb{0%,8%{transform:translate(0,0)}33%,41%{transform:translate(-6px,-11.5px)}66%,74%{transform:translate(-12px,0)}100%{transform:translate(0,0)}}
+@media(prefers-reduced-motion:reduce){#finding g{animation:none}}
 #finding[hidden],#face[hidden],#forgot[hidden]{display:none}
 #forgot{background:none;border:0;color:var(--mute);text-decoration:underline;font-weight:400}
 #load{position:relative;min-height:100dvh}
@@ -136,7 +142,7 @@ main form{max-width:none}
   <h2 id="authTitle"></h2>
   <div id="face" hidden><svg viewBox="0 0 100 100" aria-label="Avatar"><path id="torso" d="M22 66h56v34H22z"/><path fill="#f1c27d" d="M28 18h44v44H28z"/><path fill="#2a262b" d="M26 14h48v11H26zM37 34h7v9h-7zM56 34h7v9h-7zM42 50h16v4H42z"/></svg></div>
   <h3 id="faceName" hidden></h3>
-  <div id="finding" role="status" aria-label="Finding your account" hidden></div>
+  <div id="finding" role="status" hidden><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><g class="sg"><rect x="1" y="13" width="10" height="10" rx="1.5" fill="#1f8a4c"/></g><g class="sb"><rect x="13" y="13" width="10" height="10" rx="1.5" fill="#2563c9"/></g><g class="sy"><rect x="7" y="1.5" width="10" height="10" rx="1.5" fill="#e5a012" transform="rotate(12 12 6.5)"/></g></svg><p>Finding Account...</p></div>
   <p class="msg" id="authMsg" role="alert"></p>
   <div id="bdayRow">Birthday<button type="button" id="bday"></button></div>
   <label>Username<input id="user" name="username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20"></label>
